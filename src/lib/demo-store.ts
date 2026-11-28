@@ -9,7 +9,9 @@ export function isSupabaseConfigured(): boolean {
   );
 }
 
-const DB_PATH = path.join(process.cwd(), ".demo-db.json");
+const DB_PATH = process.env.VERCEL
+  ? "/tmp/.demo-db.json"
+  : path.join(process.cwd(), ".demo-db.json");
 
 export interface DemoDb {
   logoUrl: string;
